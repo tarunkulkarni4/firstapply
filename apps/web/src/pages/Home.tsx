@@ -1,7 +1,46 @@
-import { Search, ArrowRight, Zap } from 'lucide-react'
+import { useState } from 'react'
+import { Search, ArrowRight, Zap, X } from 'lucide-react'
 import SourceShowcase from '../components/shared/SourceShowcase'
+import { JobFeed, type JobCategoryFilter } from '../features/jobs'
+
+interface PopularSearchOption {
+    label: string
+    query?: string
+    category?: JobCategoryFilter
+}
+
+const POPULAR_SEARCHES: PopularSearchOption[] = [
+    { label: 'Software Engineer', query: 'Software Engineer' },
+    { label: 'Freshers', category: 'freshers' },
+    { label: 'Internships', category: 'internships' },
+    { label: 'Remote', category: 'remote' },
+]
 
 export default function Home() {
+    const [searchQuery, setSearchQuery] = useState('')
+    const [selectedCategory, setSelectedCategory] =
+        useState<JobCategoryFilter>('all')
+
+    function scrollToJobs() {
+        document.getElementById('jobs')?.scrollIntoView()
+    }
+
+    function handlePopularClick(option: PopularSearchOption) {
+        if (option.category) {
+            setSelectedCategory(option.category)
+            setSearchQuery('')
+        } else if (option.query) {
+            setSearchQuery(option.query)
+            setSelectedCategory('all')
+        }
+        scrollToJobs()
+    }
+
+    function handleResetFilters() {
+        setSearchQuery('')
+        setSelectedCategory('all')
+    }
+
     return (
         <main>
             <section className="mx-auto max-w-7xl px-5 py-24 text-center sm:py-32">
@@ -26,19 +65,32 @@ export default function Home() {
                 <form
                     onSubmit={(event) => {
                         event.preventDefault()
-                        document.getElementById('jobs')?.scrollIntoView()
+                        scrollToJobs()
                     }}
                     className="mx-auto mt-10 flex max-w-2xl flex-col gap-3 rounded-2xl border border-border p-3 shadow-sm sm:flex-row sm:items-center"
                 >
                     <div className="flex flex-1 items-center gap-3 px-3">
-                        <Search size={20} className="text-muted" />
+                        <Search size={20} className="shrink-0 text-muted" />
 
                         <input
                             type="search"
                             aria-label="Search jobs"
+                            value={searchQuery}
+                            onChange={(event) => setSearchQuery(event.target.value)}
                             placeholder="Job title, company or skill"
                             className="w-full bg-transparent py-3 outline-none"
                         />
+
+                        {searchQuery && (
+                            <button
+                                type="button"
+                                aria-label="Clear search"
+                                onClick={() => setSearchQuery('')}
+                                className="rounded-full p-1 text-muted transition-colors hover:text-brand"
+                            >
+                                <X size={16} />
+                            </button>
+                        )}
                     </div>
 
                     <button
@@ -53,19 +105,28 @@ export default function Home() {
                 <div className="mt-6 flex flex-wrap items-center justify-center gap-3 text-sm">
                     <span className="text-muted">Popular:</span>
 
-                    {[
-                        'Software Engineer',
-                        'Freshers',
-                        'Internships',
-                        'Remote',
-                    ].map((item) => (
-                        <span
-                            key={item}
-                            className="rounded-full border border-border px-4 py-2"
-                        >
-                            {item}
-                        </span>
-                    ))}
+                    {POPULAR_SEARCHES.map((item) => {
+                        const isActive = item.category
+                            ? selectedCategory === item.category && !searchQuery
+                            : searchQuery.toLowerCase() ===
+                              (item.query ?? '').toLowerCase()
+
+                        return (
+                            <button
+                                key={item.label}
+                                type="button"
+                                onClick={() => handlePopularClick(item)}
+                                aria-pressed={isActive}
+                                className={`rounded-full border px-4 py-2 transition-colors ${
+                                    isActive
+                                        ? 'border-brand bg-brand text-white'
+                                        : 'border-border bg-white text-brand hover:border-neutral-400'
+                                }`}
+                            >
+                                {item.label}
+                            </button>
+                        )
+                    })}
                 </div>
 
             </section>
@@ -84,9 +145,12 @@ export default function Home() {
                     Newly discovered jobs, all in one place.
                 </p>
 
-                <div className="mt-8 rounded-2xl border border-dashed border-border p-12 text-center text-muted">
-                    Job listings will appear once our collection engine is connected.
-                </div>
+                <JobFeed
+                    searchQuery={searchQuery}
+                    selectedCategory={selectedCategory}
+                    onSelectCategory={setSelectedCategory}
+                    onResetFilters={handleResetFilters}
+                />
             </section>
 
             <section
