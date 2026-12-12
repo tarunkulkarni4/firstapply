@@ -7,6 +7,8 @@ interface JobsPaginationProps {
     startIndex: number
     endIndex: number
     onPageChange: (nextPage: number) => void
+    itemLabelSingular?: string
+    itemLabelPlural?: string
 }
 
 export default function JobsPagination({
@@ -16,6 +18,8 @@ export default function JobsPagination({
     startIndex,
     endIndex,
     onPageChange,
+    itemLabelSingular = 'opportunity',
+    itemLabelPlural = 'opportunities',
 }: JobsPaginationProps) {
     if (totalCount === 0) {
         return null
@@ -35,7 +39,7 @@ export default function JobsPagination({
                     {startIndex}–{endIndex}
                 </span>{' '}
                 of <span className="font-semibold text-brand">{totalCount}</span>{' '}
-                {totalCount === 1 ? 'opportunity' : 'opportunities'}
+                {totalCount === 1 ? itemLabelSingular : itemLabelPlural}
             </p>
 
             <div className="flex items-center gap-2">

@@ -18,6 +18,7 @@ import {
     Wallet,
     Zap,
 } from 'lucide-react'
+import { useCompanyById } from '../../companies/hooks/useCompanies'
 import type { JobListing } from '../types/job.types'
 import {
     formatIstTimestamp,
@@ -52,6 +53,8 @@ interface TimelineRow {
 export default function JobDetailsView({ job }: JobDetailsViewProps) {
     const location = useLocation()
     const [copyState, setCopyState] = useState<'idle' | 'copied' | 'error'>('idle')
+    const companyQuery = useCompanyById(job.companyId ?? undefined)
+    const companyRecord = companyQuery.data?.company ?? null
 
     const backTarget =
         typeof (location.state as { from?: unknown } | null)?.from === 'string'
@@ -191,9 +194,18 @@ export default function JobDetailsView({ job }: JobDetailsViewProps) {
 
                                 <div>
                                     <div className="flex flex-wrap items-center gap-2">
-                                        <p className="text-base font-semibold text-brand">
-                                            {job.companyName}
-                                        </p>
+                                        {companyRecord ? (
+                                            <Link
+                                                to={`/companies/${companyRecord.slug}`}
+                                                className="text-base font-semibold text-brand underline-offset-2 hover:underline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand"
+                                            >
+                                                {job.companyName}
+                                            </Link>
+                                        ) : (
+                                            <p className="text-base font-semibold text-brand">
+                                                {job.companyName}
+                                            </p>
+                                        )}
                                         {companyTypeLabel && (
                                             <span className="rounded-full border border-border bg-background-soft px-2.5 py-0.5 text-xs font-medium text-muted">
                                                 {companyTypeLabel}

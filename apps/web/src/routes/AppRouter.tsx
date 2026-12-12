@@ -2,6 +2,8 @@ import { useEffect } from 'react'
 import { BrowserRouter, Route, Routes, useLocation } from 'react-router-dom'
 import Footer from '../components/layout/Footer'
 import Header from '../components/layout/Header'
+import CompaniesPage from '../pages/CompaniesPage'
+import CompanyDetailsPage from '../pages/CompanyDetailsPage'
 import ExploreJobsPage from '../pages/ExploreJobsPage'
 import Home from '../pages/Home'
 import JobDetailsPage from '../pages/JobDetailsPage'
@@ -36,6 +38,11 @@ function MainLayout() {
                     <Route path="/" element={<Home />} />
                     <Route path="/jobs" element={<ExploreJobsPage />} />
                     <Route path="/jobs/:jobId" element={<JobDetailsPage />} />
+                    <Route path="/companies" element={<CompaniesPage />} />
+                    <Route
+                        path="/companies/:companySlug"
+                        element={<CompanyDetailsPage />}
+                    />
                     <Route path="*" element={<NotFoundPage />} />
                 </Routes>
             </div>

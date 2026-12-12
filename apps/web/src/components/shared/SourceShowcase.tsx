@@ -1,3 +1,5 @@
+import { Link } from 'react-router-dom'
+import { ArrowRight } from 'lucide-react'
 import LogoMarquee from './LogoMarquee'
 
 import {
@@ -85,6 +87,16 @@ export default function SourceShowcase() {
                 Illustrative planned coverage. Integrations are being developed.
                 FirstApply is not affiliated with these platforms or companies.
             </p>
+
+            <div className="mt-6 text-center">
+                <Link
+                    to="/companies"
+                    className="inline-flex items-center gap-2 rounded-xl border border-border bg-white px-5 py-2.5 text-sm font-medium text-brand transition-colors hover:border-neutral-400"
+                >
+                    <span>Discover companies</span>
+                    <ArrowRight size={16} aria-hidden="true" />
+                </Link>
+            </div>
 
         </section>
     )

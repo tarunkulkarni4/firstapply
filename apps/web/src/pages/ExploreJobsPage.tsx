@@ -27,6 +27,7 @@ import {
     type ExploreJobsFilters,
     type JobSortOption,
 } from '../features/jobs'
+import { useCompanyById } from '../features/companies'
 
 const DEFAULT_DOCUMENT_TITLE = 'FirstApply — Discover Early. Apply Early.'
 
@@ -77,6 +78,9 @@ export default function ExploreJobsPage() {
         () => parseExploreSearchParams(searchParams),
         [searchParams],
     )
+
+    const companyQuery = useCompanyById(filters.companyId ?? undefined)
+    const selectedCompanyName = companyQuery.data?.company?.name ?? null
 
     const allJobs = useMemo(() => data?.jobs ?? [], [data])
     const isDemoMode = data?.isDemoMode ?? false
@@ -249,6 +253,7 @@ export default function ExploreJobsPage() {
                     {/* Active filter chips */}
                     <ActiveFilterChips
                         filters={filters}
+                        companyName={selectedCompanyName}
                         onUpdateFilters={(updater) => updateFilters(updater)}
                         onClearAll={handleClearAll}
                     />

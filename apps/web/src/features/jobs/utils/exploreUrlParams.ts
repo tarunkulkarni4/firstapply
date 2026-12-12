@@ -165,9 +165,11 @@ export function parseExploreSearchParams(
     isDev: boolean = import.meta.env.DEV,
 ): ExploreJobsFilters {
     const defaults = createDefaultExploreFilters()
+    const rawCompanyId = params.get('companyId')?.trim()
 
     return {
         query: params.get('q') ?? defaults.query,
+        companyId: rawCompanyId ? rawCompanyId : null,
         postedWithin: parseSingleEnumParam(
             params.get('posted'),
             POSTED_WITHIN_SET,
@@ -219,6 +221,10 @@ export function serializeExploreSearchParams(
     const trimmedQuery = filters.query.trim()
     if (trimmedQuery) {
         params.set('q', trimmedQuery)
+    }
+
+    if (filters.companyId) {
+        params.set('companyId', filters.companyId)
     }
 
     if (filters.postedWithin !== 'any') {

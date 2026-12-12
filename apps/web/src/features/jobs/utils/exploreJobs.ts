@@ -44,6 +44,7 @@ const DISCOVERED_WINDOW_MS: Record<
 export function createDefaultExploreFilters(): ExploreJobsFilters {
     return {
         query: '',
+        companyId: null,
         postedWithin: 'any',
         discoveredWithin: 'any',
         experience: [],
@@ -315,6 +316,10 @@ export function filterExploreJobs(
             return false
         }
 
+        if (filters.companyId && job.companyId !== filters.companyId) {
+            return false
+        }
+
         if (!matchesStatusFilters(job, filters, now, isDev)) {
             return false
         }
@@ -494,6 +499,7 @@ export function countActiveFilters(
 ): number {
     let count = 0
     if (filters.query.trim()) count += 1
+    if (filters.companyId) count += 1
     if (filters.postedWithin !== 'any') count += 1
     if (filters.discoveredWithin !== 'any') count += 1
     count += filters.experience.length

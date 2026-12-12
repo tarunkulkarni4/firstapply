@@ -3,6 +3,7 @@ import type { ExploreJobsFilters } from '../types/job.types'
 
 interface ActiveFilterChipsProps {
     filters: ExploreJobsFilters
+    companyName?: string | null
     onUpdateFilters: (
         updater: (prev: ExploreJobsFilters) => ExploreJobsFilters,
     ) => void
@@ -70,6 +71,7 @@ const DEADLINE_LABELS: Record<string, string> = {
 
 export default function ActiveFilterChips({
     filters,
+    companyName,
     onUpdateFilters,
     onClearAll,
 }: ActiveFilterChipsProps) {
@@ -81,6 +83,19 @@ export default function ActiveFilterChips({
             label: `Search: "${filters.query.trim()}"`,
             onRemove: () =>
                 onUpdateFilters((prev) => ({ ...prev, query: '', page: 1 })),
+        })
+    }
+
+    if (filters.companyId) {
+        chips.push({
+            key: `company-${filters.companyId}`,
+            label: `Company: ${companyName ?? filters.companyId}`,
+            onRemove: () =>
+                onUpdateFilters((prev) => ({
+                    ...prev,
+                    companyId: null,
+                    page: 1,
+                })),
         })
     }
 

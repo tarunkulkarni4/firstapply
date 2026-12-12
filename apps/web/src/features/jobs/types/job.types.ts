@@ -133,6 +133,7 @@ export type JobSortOption =
 
 export interface ExploreJobsFilters {
     query: string
+    companyId: string | null
     postedWithin: PostedWithinFilter
     discoveredWithin: DiscoveredWithinFilter
     experience: ExperienceFilterOption[]
