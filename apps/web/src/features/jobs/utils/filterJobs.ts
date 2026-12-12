@@ -62,6 +62,7 @@ export function matchesSearchQuery(job: JobListing, rawQuery: string): boolean {
         job.companyName,
         job.location,
         job.country,
+        job.description,
         ...job.skills,
     ]
 

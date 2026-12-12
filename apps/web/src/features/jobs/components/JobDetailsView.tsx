@@ -1,5 +1,5 @@
 import { useState } from 'react'
-import { Link } from 'react-router-dom'
+import { Link, useLocation } from 'react-router-dom'
 import {
     ArrowLeft,
     Bookmark,
@@ -50,7 +50,13 @@ interface TimelineRow {
 }
 
 export default function JobDetailsView({ job }: JobDetailsViewProps) {
+    const location = useLocation()
     const [copyState, setCopyState] = useState<'idle' | 'copied' | 'error'>('idle')
+
+    const backTarget =
+        typeof (location.state as { from?: unknown } | null)?.from === 'string'
+            ? ((location.state as { from: string }).from)
+            : '/#jobs'
 
     const canApply = canApplyToJob(job)
     const applyDisabledReason = getApplyDisabledReason(job)
@@ -136,7 +142,7 @@ export default function JobDetailsView({ job }: JobDetailsViewProps) {
             {/* Back navigation */}
             <div>
                 <Link
-                    to="/#jobs"
+                    to={backTarget}
                     className="inline-flex items-center gap-2 rounded-lg text-sm font-medium text-muted transition-colors hover:text-brand focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand"
                 >
                     <ArrowLeft size={16} aria-hidden="true" />

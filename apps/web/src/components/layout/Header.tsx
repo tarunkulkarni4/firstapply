@@ -12,7 +12,7 @@ export default function Header() {
                 </Link>
 
                 <nav className="hidden items-center gap-8 text-sm font-medium md:flex">
-                    <Link to="/#jobs" className="hover:text-muted">
+                    <Link to="/jobs" className="hover:text-muted">
                         Explore Jobs
                     </Link>
 

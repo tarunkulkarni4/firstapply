@@ -91,3 +91,70 @@ export interface JobSearchState {
     query: string
     category: JobCategoryFilter
 }
+
+export type PostedWithinFilter = 'any' | '1h' | '24h' | '3d' | '7d' | '30d'
+
+export type DiscoveredWithinFilter = 'any' | '1h' | '24h' | '7d'
+
+export type ExperienceFilterOption =
+    | 'freshers'
+    | '0_1'
+    | '1_3'
+    | '3_5'
+    | '5_plus'
+    | 'not_mentioned'
+
+export type WorkModeFilterOption = WorkMode | 'not_mentioned'
+
+export type EmploymentTypeFilterOption = EmploymentType
+
+export type CompanyTypeFilterOption =
+    | 'startup'
+    | 'mnc'
+    | 'other'
+    | 'not_mentioned'
+
+export type SalaryFilterOption = 'any' | 'disclosed' | 'not_disclosed'
+
+export type DeadlineFilterOption =
+    | 'any'
+    | '24h'
+    | '72h'
+    | '7d'
+    | 'not_mentioned'
+
+export type JobStatusFilterOption = 'active' | 'unverified'
+
+export type JobSortOption =
+    | 'discovered'
+    | 'posted_desc'
+    | 'posted_asc'
+    | 'deadline_asc'
+
+export interface ExploreJobsFilters {
+    query: string
+    postedWithin: PostedWithinFilter
+    discoveredWithin: DiscoveredWithinFilter
+    experience: ExperienceFilterOption[]
+    locations: string[]
+    workModes: WorkModeFilterOption[]
+    employmentTypes: EmploymentTypeFilterOption[]
+    companyTypes: CompanyTypeFilterOption[]
+    sources: string[]
+    salary: SalaryFilterOption
+    deadline: DeadlineFilterOption
+    statuses: JobStatusFilterOption[]
+    includeClosedOrExpired: boolean
+    sort: JobSortOption
+    page: number
+}
+
+export interface PaginatedJobsResult<T> {
+    items: T[]
+    totalCount: number
+    page: number
+    pageSize: number
+    totalPages: number
+    startIndex: number
+    endIndex: number
+}

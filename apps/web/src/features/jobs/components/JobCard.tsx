@@ -1,4 +1,4 @@
-import { Link } from 'react-router-dom'
+import { Link, useLocation } from 'react-router-dom'
 import {
     ArrowRight,
     Bookmark,
@@ -36,6 +36,12 @@ interface JobCardProps {
 const MAX_VISIBLE_SKILLS = 5
 
 export default function JobCard({ job }: JobCardProps) {
+    const location = useLocation()
+    const detailLinkState =
+        location.pathname === '/jobs'
+            ? { from: `${location.pathname}${location.search}` }
+            : undefined
+
     const canApply = canApplyToJob(job)
     const applyDisabledReason = getApplyDisabledReason(job)
     const closingSoon = isClosingSoon(job.applicationDeadline)
@@ -117,6 +123,7 @@ export default function JobCard({ job }: JobCardProps) {
                 <h3 className="mt-4 text-lg font-bold leading-snug tracking-tight text-brand">
                     <Link
                         to={`/jobs/${job.id}`}
+                        state={detailLinkState}
                         className="rounded-sm transition-colors hover:text-neutral-700 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand"
                     >
                         {job.title}
@@ -249,6 +256,7 @@ export default function JobCard({ job }: JobCardProps) {
 
                         <Link
                             to={`/jobs/${job.id}`}
+                            state={detailLinkState}
                             className="inline-flex items-center gap-1.5 rounded-xl border border-border bg-white px-3.5 py-2.5 text-xs font-medium text-brand transition-colors hover:border-neutral-400 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand"
                         >
                             <span>View details</span>

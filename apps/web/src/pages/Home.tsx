@@ -1,7 +1,12 @@
 import { useEffect, useState } from 'react'
+import { Link } from 'react-router-dom'
 import { Search, ArrowRight, Zap, X } from 'lucide-react'
 import SourceShowcase from '../components/shared/SourceShowcase'
-import { JobFeed, type JobCategoryFilter } from '../features/jobs'
+import {
+    JobFeed,
+    buildExploreJobsUrlFromHome,
+    type JobCategoryFilter,
+} from '../features/jobs'
 
 interface PopularSearchOption {
     label: string
@@ -141,13 +146,28 @@ export default function Home() {
                 id="jobs"
                 className="mx-auto max-w-7xl px-5 py-20"
             >
-                <h2 className="text-3xl font-bold tracking-tight">
-                    Latest opportunities
-                </h2>
+                <div className="flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
+                    <div>
+                        <h2 className="text-3xl font-bold tracking-tight">
+                            Latest opportunities
+                        </h2>
 
-                <p className="mt-3 text-muted">
-                    Newly discovered jobs, all in one place.
-                </p>
+                        <p className="mt-3 text-muted">
+                            Newly discovered jobs, all in one place.
+                        </p>
+                    </div>
+
+                    <Link
+                        to={buildExploreJobsUrlFromHome(
+                            searchQuery,
+                            selectedCategory,
+                        )}
+                        className="inline-flex items-center gap-2 self-start rounded-xl border border-border bg-white px-4 py-2.5 text-sm font-medium text-brand transition-colors hover:border-neutral-400 sm:self-auto"
+                    >
+                        <span>View all jobs</span>
+                        <ArrowRight size={16} aria-hidden="true" />
+                    </Link>
+                </div>
 
                 <JobFeed
                     searchQuery={searchQuery}
