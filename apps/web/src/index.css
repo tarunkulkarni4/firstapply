@@ -1,0 +1,146 @@
+@import "tailwindcss";
+
+@theme {
+  --color-brand: #111111;
+  --color-surface: #ffffff;
+  --color-muted: #737373;
+  --color-border: #e5e5e5;
+  --color-background-soft: #fafafa;
+
+  --font-sans: "Inter", Arial, sans-serif;
+}
+
+:root {
+  font-family: "Inter", Arial, sans-serif;
+  color: #111111;
+  background: #ffffff;
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  min-width: 320px;
+  min-height: 100vh;
+}
+
+button {
+  cursor: pointer;
+}
+
+button:disabled {
+  cursor: not-allowed;
+}
+
+::selection {
+  background: #111111;
+  color: #ffffff;
+}
+
+/* ===================================
+   FIRSTAPPLY — LOGO MARQUEE
+=================================== */
+
+.logo-marquee {
+  width: 100%;
+  max-width: 1440px;
+  margin-inline: auto;
+  overflow: hidden;
+
+  mask-image: linear-gradient(to right,
+      transparent,
+      black 10%,
+      black 90%,
+      transparent);
+}
+
+.logo-track {
+  display: flex;
+  width: max-content;
+  animation: marquee-scroll 45s linear infinite;
+}
+
+.logo-track-reverse {
+  animation-direction: reverse;
+  animation-duration: 55s;
+}
+
+.logo-group {
+  display: flex;
+  flex-shrink: 0;
+  align-items: center;
+  gap: 48px;
+  padding-right: 48px;
+}
+
+.logo-item {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 130px;
+  height: 64px;
+  padding: 12px 20px;
+  white-space: nowrap;
+  font-size: 21px;
+  font-weight: 700;
+  letter-spacing: -0.5px;
+  color: #525252;
+  transition: color 200ms ease;
+}
+
+.logo-item:hover {
+  color: #111111;
+}
+
+.logo-marquee:hover .logo-track,
+.logo-marquee:focus-within .logo-track {
+  animation-play-state: paused;
+}
+
+@keyframes marquee-scroll {
+  from {
+    transform: translateX(0);
+  }
+
+  to {
+    transform: translateX(-50%);
+  }
+}
+
+@media (max-width: 640px) {
+  .logo-group {
+    gap: 24px;
+    padding-right: 24px;
+  }
+
+  .logo-item {
+    min-width: 110px;
+    font-size: 18px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .logo-marquee {
+    overflow-x: auto;
+    mask-image: none;
+  }
+
+  .logo-track {
+    animation: none;
+  }
+
+  .logo-group[aria-hidden="true"] {
+    display: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+}
