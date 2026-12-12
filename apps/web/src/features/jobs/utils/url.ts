@@ -1,4 +1,5 @@
 import type { JobListing } from '../types/job.types'
+import { isDeadlinePassed } from './date'
 
 const ALLOWED_PROTOCOLS = new Set(['https:', 'http:'])
 
@@ -26,27 +27,41 @@ export function isValidHttpUrl(url: string | null | undefined): url is string {
 
 /**
  * Direct application links are enabled only for valid, active, non-demo jobs
- * with a validated http/https URL.
+ * whose known deadline has not passed and that have a validated http/https URL.
  */
-export function canApplyToJob(job: JobListing): boolean {
+export function canApplyToJob(
+    job: JobListing,
+    now: Date = new Date(),
+): boolean {
     if (job.isDemo) {
         return false
     }
 
     if (job.status !== 'active') {
+        return false
+    }
+
+    if (isDeadlinePassed(job.applicationDeadline, now)) {
         return false
     }
 
     return isValidHttpUrl(job.applyUrl)
 }
 
-export function getApplyDisabledReason(job: JobListing): string | null {
+export function getApplyDisabledReason(
+    job: JobListing,
+    now: Date = new Date(),
+): string | null {
     if (job.isDemo) {
         return 'Application links are disabled for demonstration jobs'
     }
 
     if (job.status !== 'active') {
-        return `This job is currently ${job.status}`
+        return `Applications are closed because this job is ${job.status}`
+    }
+
+    if (isDeadlinePassed(job.applicationDeadline, now)) {
+        return 'The application deadline for this job has passed'
     }
 
     if (!isValidHttpUrl(job.applyUrl)) {

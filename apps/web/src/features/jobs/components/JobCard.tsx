@@ -1,4 +1,6 @@
+import { Link } from 'react-router-dom'
 import {
+    ArrowRight,
     Bookmark,
     Briefcase,
     Calendar,
@@ -113,7 +115,12 @@ export default function JobCard({ job }: JobCardProps) {
 
                 {/* Job title & description */}
                 <h3 className="mt-4 text-lg font-bold leading-snug tracking-tight text-brand">
-                    {job.title}
+                    <Link
+                        to={`/jobs/${job.id}`}
+                        className="rounded-sm transition-colors hover:text-neutral-700 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand"
+                    >
+                        {job.title}
+                    </Link>
                 </h3>
 
                 {job.description && (
@@ -226,27 +233,37 @@ export default function JobCard({ job }: JobCardProps) {
                     </div>
                 </div>
 
-                <div className="mt-4 flex items-center justify-between gap-3">
-                    <button
-                        type="button"
-                        disabled
-                        aria-disabled="true"
-                        title="Bookmarking will be available once sign-in is enabled"
-                        aria-label={`Bookmark ${job.title} (coming soon)`}
-                        className="inline-flex items-center gap-2 rounded-xl border border-border px-3.5 py-2.5 text-xs font-medium text-muted opacity-70"
-                    >
-                        <Bookmark size={15} aria-hidden="true" />
-                        <span>Save</span>
-                    </button>
+                <div className="mt-4 flex flex-wrap items-center justify-between gap-3">
+                    <div className="flex items-center gap-2">
+                        <button
+                            type="button"
+                            disabled
+                            aria-disabled="true"
+                            title="Bookmarking will be available once sign-in is enabled"
+                            aria-label={`Bookmark ${job.title} (coming soon)`}
+                            className="inline-flex items-center gap-2 rounded-xl border border-border px-3.5 py-2.5 text-xs font-medium text-muted opacity-70"
+                        >
+                            <Bookmark size={15} aria-hidden="true" />
+                            <span>Save</span>
+                        </button>
+
+                        <Link
+                            to={`/jobs/${job.id}`}
+                            className="inline-flex items-center gap-1.5 rounded-xl border border-border bg-white px-3.5 py-2.5 text-xs font-medium text-brand transition-colors hover:border-neutral-400 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand"
+                        >
+                            <span>View details</span>
+                            <ArrowRight size={14} aria-hidden="true" />
+                        </Link>
+                    </div>
 
                     {canApply && job.applyUrl ? (
                         <a
                             href={job.applyUrl}
                             target="_blank"
                             rel="noopener noreferrer"
-                            className="inline-flex flex-1 items-center justify-center gap-2 rounded-xl bg-brand px-4 py-2.5 text-xs font-semibold text-white transition-colors hover:bg-neutral-800 sm:flex-none"
+                            className="inline-flex flex-1 items-center justify-center gap-2 rounded-xl bg-brand px-4 py-2.5 text-xs font-semibold text-white transition-colors hover:bg-neutral-800 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand sm:flex-none"
                         >
-                            <span>Apply directly</span>
+                            <span>Apply now</span>
                             <ExternalLink size={14} aria-hidden="true" />
                         </a>
                     ) : (

@@ -154,3 +154,27 @@ export function isClosingSoon(
     const diffMs = effectiveDeadlineMs - now.getTime()
     return diffMs > 0 && diffMs <= CLOSING_SOON_WINDOW_MS
 }
+
+/**
+ * Returns true when a known application deadline has already passed.
+ * Date-only deadlines ("YYYY-MM-DD") are treated as valid through the end of that UTC day.
+ */
+export function isDeadlinePassed(
+    deadline: string | null | undefined,
+    now: Date = new Date(),
+): boolean {
+    if (!deadline) {
+        return false
+    }
+
+    const parsed = parseIsoTimestamp(deadline)
+    if (!parsed) {
+        return false
+    }
+
+    const effectiveDeadlineMs = isDateOnlyString(deadline)
+        ? parsed.getTime() + 24 * 60 * 60 * 1000 - 1
+        : parsed.getTime()
+
+    return effectiveDeadlineMs < now.getTime()
+}

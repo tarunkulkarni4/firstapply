@@ -1,4 +1,4 @@
-import { useState } from 'react'
+import { useEffect, useState } from 'react'
 import { Search, ArrowRight, Zap, X } from 'lucide-react'
 import SourceShowcase from '../components/shared/SourceShowcase'
 import { JobFeed, type JobCategoryFilter } from '../features/jobs'
@@ -20,6 +20,10 @@ export default function Home() {
     const [searchQuery, setSearchQuery] = useState('')
     const [selectedCategory, setSelectedCategory] =
         useState<JobCategoryFilter>('all')
+
+    useEffect(() => {
+        document.title = 'FirstApply — Discover Early. Apply Early.'
+    }, [])
 
     function scrollToJobs() {
         document.getElementById('jobs')?.scrollIntoView()

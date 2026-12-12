@@ -1,8 +1,14 @@
 export { default as JobCard } from './components/JobCard'
+export { default as JobDetailsView } from './components/JobDetailsView'
 export { default as JobFilters } from './components/JobFilters'
 export { default as JobFeed } from './components/JobFeed'
-export { useJobs, JOBS_QUERY_KEY } from './hooks/useJobs'
-export { fetchJobs } from './services/jobsService'
+export {
+    useJobs,
+    useJobDetails,
+    JOBS_QUERY_KEY,
+    getJobDetailQueryKey,
+} from './hooks/useJobs'
+export { fetchJobs, fetchJobById } from './services/jobsService'
 export type {
     CompanyType,
     EmploymentType,
@@ -18,6 +24,7 @@ export {
     formatIstTimestamp,
     formatRelativeTime,
     isClosingSoon,
+    isDeadlinePassed,
     parseIsoTimestamp,
 } from './utils/date'
 export {
