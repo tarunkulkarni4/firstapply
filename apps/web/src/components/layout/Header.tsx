@@ -38,13 +38,12 @@ export default function Header() {
                 </nav>
 
                 <div className="flex items-center gap-3">
-                    <button
-                        disabled
-                        title="Authentication coming soon"
-                        className="rounded-lg bg-brand px-5 py-2.5 text-sm font-medium text-white"
+                    <Link
+                        to="/login"
+                        className="rounded-lg bg-brand px-5 py-2.5 text-sm font-medium text-white transition-colors hover:bg-neutral-800"
                     >
                         Sign in
-                    </button>
+                    </Link>
 
                     <button
                         type="button"

@@ -167,6 +167,12 @@ export default function AdminLayout() {
 
     return (
         <div className="flex min-h-screen bg-background-soft text-brand">
+            <a
+                href="#admin-main-content"
+                className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[60] focus:rounded-lg focus:bg-brand focus:px-4 focus:py-2 focus:text-xs font-semibold focus:text-white"
+            >
+                Skip to main content
+            </a>
             {/* Desktop collapsible sidebar */}
             <aside
                 className={`hidden shrink-0 border-r border-border bg-white lg:flex lg:flex-col ${
@@ -247,7 +253,11 @@ export default function AdminLayout() {
                     </div>
                 </header>
 
-                <main className="min-w-0 flex-1 p-4 sm:p-6 lg:p-8">
+                <main
+                    id="admin-main-content"
+                    tabIndex={-1}
+                    className="min-w-0 flex-1 p-4 outline-none sm:p-6 lg:p-8"
+                >
                     <Outlet />
                 </main>
             </div>

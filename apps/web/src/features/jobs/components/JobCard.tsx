@@ -1,7 +1,6 @@
 import { Link, useLocation } from 'react-router-dom'
 import {
     ArrowRight,
-    Bookmark,
     Briefcase,
     Calendar,
     Clock,
@@ -12,6 +11,8 @@ import {
     Wallet,
     Zap,
 } from 'lucide-react'
+import { BookmarkButton } from '../../bookmarks'
+import { useWorkspace } from '../../profile'
 import type { JobListing } from '../types/job.types'
 import {
     formatIstTimestamp,
@@ -37,6 +38,7 @@ const MAX_VISIBLE_SKILLS = 5
 
 export default function JobCard({ job }: JobCardProps) {
     const location = useLocation()
+    const { getBookmarkState, toggleBookmark, isPreviewMode } = useWorkspace()
     const detailLinkState =
         location.pathname === '/jobs'
             ? { from: `${location.pathname}${location.search}` }
@@ -242,17 +244,15 @@ export default function JobCard({ job }: JobCardProps) {
 
                 <div className="mt-4 flex flex-wrap items-center justify-between gap-3">
                     <div className="flex items-center gap-2">
-                        <button
-                            type="button"
-                            disabled
-                            aria-disabled="true"
-                            title="Bookmarking will be available once sign-in is enabled"
-                            aria-label={`Bookmark ${job.title} (coming soon)`}
-                            className="inline-flex items-center gap-2 rounded-xl border border-border px-3.5 py-2.5 text-xs font-medium text-muted opacity-70"
-                        >
-                            <Bookmark size={15} aria-hidden="true" />
-                            <span>Save</span>
-                        </button>
+                        <BookmarkButton
+                            jobId={job.id}
+                            jobTitle={job.title}
+                            state={getBookmarkState(job.id)}
+                            isPreviewMode={isPreviewMode}
+                            onToggle={(id) => {
+                                void toggleBookmark(id)
+                            }}
+                        />
 
                         <Link
                             to={`/jobs/${job.id}`}

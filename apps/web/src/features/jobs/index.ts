@@ -78,3 +78,7 @@ export {
     getApplyDisabledReason,
     isValidHttpUrl,
 } from './utils/url'
+export {
+    buildJobPostingJsonLd,
+    type JobPostingJsonLd,
+} from './utils/jobPostingSchema'

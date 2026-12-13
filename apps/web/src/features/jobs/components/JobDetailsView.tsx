@@ -2,7 +2,6 @@ import { useState } from 'react'
 import { Link, useLocation } from 'react-router-dom'
 import {
     ArrowLeft,
-    Bookmark,
     Briefcase,
     Building2,
     Calendar,
@@ -18,7 +17,9 @@ import {
     Wallet,
     Zap,
 } from 'lucide-react'
+import { BookmarkButton } from '../../bookmarks'
 import { useCompanyById } from '../../companies/hooks/useCompanies'
+import { useWorkspace } from '../../profile'
 import type { JobListing } from '../types/job.types'
 import {
     formatIstTimestamp,
@@ -55,6 +56,7 @@ export default function JobDetailsView({ job }: JobDetailsViewProps) {
     const [copyState, setCopyState] = useState<'idle' | 'copied' | 'error'>('idle')
     const companyQuery = useCompanyById(job.companyId ?? undefined)
     const companyRecord = companyQuery.data?.company ?? null
+    const { getBookmarkState, toggleBookmark, isPreviewMode } = useWorkspace()
 
     const backTarget =
         typeof (location.state as { from?: unknown } | null)?.from === 'string'
@@ -452,17 +454,16 @@ export default function JobDetailsView({ job }: JobDetailsViewProps) {
                                 )}
                             </button>
 
-                            <button
-                                type="button"
-                                disabled
-                                aria-disabled="true"
-                                title="Bookmarking will be available once sign-in is enabled"
-                                aria-label={`Bookmark ${job.title} (coming soon)`}
-                                className="inline-flex items-center justify-center gap-2 rounded-xl border border-border px-3.5 py-2.5 text-xs font-medium text-muted opacity-70"
-                            >
-                                <Bookmark size={14} aria-hidden="true" />
-                                <span>Save</span>
-                            </button>
+                            <BookmarkButton
+                                jobId={job.id}
+                                jobTitle={job.title}
+                                state={getBookmarkState(job.id)}
+                                isPreviewMode={isPreviewMode}
+                                fullWidth
+                                onToggle={(id) => {
+                                    void toggleBookmark(id)
+                                }}
+                            />
                         </div>
 
                         <div
